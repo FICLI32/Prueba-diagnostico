@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking de Palabras - GitHub Miner</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f9; }
+        .controls { margin-bottom: 20px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .bar { fill: #4CAF50; transition: fill 0.3s; }
+        .bar:hover { fill: #45a049; }
+        .label { font-size: 14px; fill: #333; }
+        .value { font-size: 12px; fill: white; font-weight: bold; }
+        svg { background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <h1>Ranking de Palabras en Funciones (Python/Java)</h1>
+    
+    <div class="controls">
+        <label for="topN">Mostrar Top-N palabras:</label>
+        <input type="number" id="topN" value="15" min="1" max="50">
+    </div>
+
+    <div id="chart-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
