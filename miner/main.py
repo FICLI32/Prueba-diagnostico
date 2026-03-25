@@ -5,7 +5,8 @@ import time
 import re
 import requests
 from git import Repo
-import javalang 
+import javalang
+import ast 
 
 DATA_FILE = '../data/words.json'
 TEMP_REPO_DIR = '../temp_repo'
@@ -56,7 +57,7 @@ def process_python_file(filepath):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 words = words_extractor(node.name)
                 for word in words:
-                    if word: #Evitar palabras vacías
+                    if word and not word.isdigit(): #Evitar palabras vacías y numeros
                         frecuent_words[word] = frecuent_words.get(word, 0) + 1
     except Exception:
         pass
@@ -70,7 +71,7 @@ def process_java_file(filepath):
         for path, node in tree.filter(javalang.tree.MethodDeclaration):
             words = words_extractor(node.name)
             for word in words:
-                if word: 
+                if word and not word.isdigit(): #Evitar palabras vacías y numeros 
                     frecuent_words[word] = frecuent_words.get(word, 0) + 1
     except Exception:
         pass
@@ -82,7 +83,7 @@ def mine_repository(repo_url):
         shutil.rmtree(TEMP_REPO_DIR)
 
     try:
-        Repo.clone_from(repo_url, TEMP_REPO_DIR)
+        Repo.clone_from(repo_url, TEMP_REPO_DIR, depth=1)
 
         for root, _, files in os.walk(TEMP_REPO_DIR):
             for file in files:

@@ -29,6 +29,8 @@ async function updateChart() {
         // Convertir el objeto { "palabra": 10 } a un array [{word: "palabra", count: 10}]
         let dataArray = Object.entries(dataObj).map(([word, count]) => ({ word, count }));
         
+        dataArray.sort((a, b) => b.count - a.count);
+        
         // Obtener el valor Top-N del input
         const topN = parseInt(document.getElementById('topN').value) || 15;
         
